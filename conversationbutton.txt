@@ -1,0 +1,19 @@
+<Button
+                type={
+                  conversation.id === activeConversationId ? "default" : "text"
+                }
+                block
+                icon={<MessageOutlined />}
+                onClick={() => switchConversation(conversation.id)}
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  textAlign: "left",
+                  overflow: "hidden",
+                  color: "white",
+                  background:
+                    conversation.id === activeConversationId
+                      ? "#343447"
+                      : "transparent",
+                }}
+              >
