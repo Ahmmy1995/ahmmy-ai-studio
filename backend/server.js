@@ -24,7 +24,7 @@ const chatLimiter = rateLimit({
   },
 });
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 
 // Select the Gemini model
 const MODEL_NAME = "gemini-3.5-flash-lite";
@@ -57,41 +57,6 @@ app.get("/", (req, res) => {
   res.json({
     message: "Ahmmy AI Studio backend is running!",
   });
-});
-
-// Chat endpoint whole response
-app.post("/api/chat", async (req, res) => {
-  const { message } = req.body;
-
-  if (typeof message !== "string" || !message.trim()) {
-    return res.status(400).json({
-      error: "A valid message is required",
-    });
-  }
-
-  try {
-    // Send the user's message to Gemini
-    const response = await ai.models.generateContent({
-      model: MODEL_NAME,
-      contents: message,
-    });
-
-    // Extract Gemini's generated text
-    const reply = response.text;
-
-    if (!reply) {
-      throw new Error("Gemini returned an empty response");
-    }
-
-    // Send the AI response back to React
-    res.json({ reply });
-  } catch (error) {
-    console.error("Gemini API error:", error);
-
-    res.status(500).json({
-      error: "Unable to generate an AI response. Please try again.",
-    });
-  }
 });
 
 // chat stream endpoint with streaming response
@@ -257,8 +222,13 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start the backend server
-app.listen(PORT, () => {
-  console.log(`Backend running at http://localhost:${PORT}`);
-  console.log(`Using Gemini model: ${MODEL_NAME}`);
-});
+// Start the server locally
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Backend running at http://localhost:${PORT}`);
+    console.log(`Using Gemini model: ${MODEL_NAME}`);
+  });
+}
+
+// Export the Express app for Vercel
+export default app;

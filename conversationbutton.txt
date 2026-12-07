@@ -17,3 +17,40 @@
                       : "transparent",
                 }}
               >
+
+          // whole chat repsonse endpoint 
+
+          // Chat endpoint whole response
+app.post("/api/chat", async (req, res) => {
+  const { message } = req.body;
+
+  if (typeof message !== "string" || !message.trim()) {
+    return res.status(400).json({
+      error: "A valid message is required",
+    });
+  }
+
+  try {
+    // Send the user's message to Gemini
+    const response = await ai.models.generateContent({
+      model: MODEL_NAME,
+      contents: message,
+    });
+
+    // Extract Gemini's generated text
+    const reply = response.text;
+
+    if (!reply) {
+      throw new Error("Gemini returned an empty response");
+    }
+
+    // Send the AI response back to React
+    res.json({ reply });
+  } catch (error) {
+    console.error("Gemini API error:", error);
+
+    res.status(500).json({
+      error: "Unable to generate an AI response. Please try again.",
+    });
+  }
+});
