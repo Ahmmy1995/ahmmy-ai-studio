@@ -1,75 +1,134 @@
-# React + TypeScript + Vite
+# Ahmmy AI Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal AI chat application built with React, TypeScript, Express, and Google's Gemini API. This project is part of my journey into AI-powered frontend development.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- AI-powered conversations using Google Gemini
+- Streaming AI responses
+- Multiple conversations
+- Conversation history saved in browser local storage
+- Create, switch, rename, and delete conversations
+- Stop AI response generation
+- Markdown response rendering
+- Syntax-highlighted code blocks
+- Responsive interface for desktop and mobile
+- Loading indicators and error handling
+- Backend request validation and rate limiting
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Frontend**
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- Ant Design
+- React Markdown
+- Remark GFM
+- React Syntax Highlighter
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Backend**
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js
+- Express
+- Google GenAI SDK
+- Gemini API
+- Express Rate Limit
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Project Structure
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+ahmmy-ai-studio/
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   └── .gitignore
+├── public/
+├── src/
+│   ├── components/
+│   ├── hooks/
+│   ├── services/
+│   ├── types/
+│   ├── utils/
+│   ├── App.tsx
+│   └── main.tsx
+├── package.json
+└── README.md
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js
+- npm
+- A Google Gemini API key
 
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Ahmmy1995/ahmmy-ai-studio.git
+cd ahmmy-ai-studio
 ```
+
+### 2. Install frontend dependencies
+
+```bash
+npm install
+```
+
+### 3. Install backend dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file inside the `backend` directory:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Keep your API key private. Never expose it in frontend code or commit your `.env` file to GitHub.
+
+### 5. Start the backend
+
+From the `backend` directory:
+
+```bash
+npm start
+```
+
+The backend runs at:
+
+`http://localhost:3001`
+
+### 6. Start the frontend
+
+Open another terminal in the project root and run:
+
+```bash
+npm run dev
+```
+
+Vite will provide the local development URL, usually:
+
+`http://localhost:5173`
+
+## Environment Variables
+
+| Variable         | Description                               |
+| ---------------- | ----------------------------------------- |
+| `GEMINI_API_KEY` | Google Gemini API key used by the backend |
+
+## Learning Goals
+
+This project was built to explore how AI capabilities can be integrated into a React application, including API communication, streaming responses, conversation state management, and backend integration.
+
+## Author
+
+Created as a personal learning project while exploring AI-powered frontend development.
