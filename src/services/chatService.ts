@@ -1,14 +1,17 @@
 
 import type { Message } from '../types/chat';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
+
 export async function streamChat(
   messages: Message[],
   onChunk: (chunk: string) => void,
   signal: AbortSignal
 ): Promise<void> {
 
+
   const response = await fetch(
-    'http://localhost:3001/api/chat/stream',
+    `${API_BASE_URL}/api/chat/stream`,
     {
       method: 'POST',
       headers: {
